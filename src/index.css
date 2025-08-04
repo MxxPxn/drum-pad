@@ -1,0 +1,151 @@
+#root {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+/* Main container with red border */
+.inner-container {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+  padding: 30px;
+  background-color: white;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+/* Pads bank container with green border */
+.pads-bank {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  padding: 20px;
+  border-radius: 8px;
+  background-color: #fafafa;
+}
+
+/* Individual drum pads */
+.drum-pad {
+  width: 80px;
+  height: 80px;
+  background-color: #e0e0e0;
+  border: 2px solid #ccc;
+  border-radius: 6px;
+  font-size: 20px;
+  font-weight: bold;
+  color: #333;
+  cursor: pointer;
+  transition: all 0.1s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.drum-pad:hover {
+  background-color: #d0d0d0;
+  border-color: #999;
+  transform: translateY(-2px);
+}
+
+.drum-pad:active {
+  background-color: #c0c0c0;
+  transform: translateY(0);
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+/* Display area with blue border */
+#display {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  padding: 20px;
+  border-radius: 8px;
+  background-color: #f8f9ff;
+  min-width: 200px;
+  font-size: 16px;
+  font-weight: bold;
+  text-align: center;
+}
+
+/* Power and volume buttons */
+.power-btn, .volume-btn {
+  padding: 10px 15px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.power-btn p, .volume-btn p {
+  margin: 0;
+  font-size: 14px;
+  color: #555;
+}
+
+.clip {
+  display: none;
+}
+ .drum-pad:active,
+.drum-pad.active {
+  background-color: #ffcc00;
+  border-color: #ff9900;
+  transform: scale(0.95);
+  box-shadow: inset 0 3px 6px rgba(0, 0, 0, 0.3);
+}
+
+.power-btn {
+ position: relative;
+ display: inline-block;
+ width: 60px;
+ height: 34px;
+ background: none;
+ border: none;
+ padding: 0;
+ cursor: pointer;
+}
+
+/* The switch track */
+.power-switch {
+ position: absolute;
+ top: 0;
+ left: 0;
+ right: 0;
+ bottom: 0;
+ background-color: #ccc;
+ border-radius: 34px;
+ transition: 0.4s;
+}
+
+/* The switch handle */
+.power-switch:before {
+ position: absolute;
+ content: "";
+ height: 26px;
+ width: 26px;
+ left: 4px;
+ bottom: 4px;
+ background-color: white;
+ border-radius: 50%;
+ transition: 0.4s;
+ box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+}
+
+/* ON state - green background */
+.power-btn.on .power-switch {
+ background-color: #4CAF50;
+}
+
+/* ON state - slide handle to right */
+.power-btn.on .power-switch:before {
+ transform: translateX(26px);
+}
+
+/* Hover effect */
+.power-btn:hover .power-switch {
+ box-shadow: 0 0 8px rgba(0,0,0,0.1);
+}
+
+/* Hide the paragraph text */
+.power-btn p {
+ display: none;
+}
